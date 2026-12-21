@@ -1,1 +1,11 @@
-
+{
+    "name": "VoiceMe",
+    "short_name": "VoiceMe",
+    "description": "Simple communication assistant with Tamil speech and Sudoku",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#f5f7fb",
+    "theme_color": "#f5f7fb",
+    "orientation": "any"
+}
