@@ -1,1 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover">
 
+    <meta name="theme-color" content="#f5f7fb">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style"
+          content="default">
+    <meta name="apple-mobile-web-app-title"
+          content="VoiceMe">
+
+    <title>VoiceMe</title>
+
+    <link rel="manifest" href="./manifest.json">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        button {
+            font: inherit;
+            touch-action: manipulation;
+        }
+
+        /* -------------------------
+           MAIN APP
+        ------------------------- */
+
+        #mainScreen {
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            padding:
+                max(8px, env(safe-area-inset-top))
+                10px
+                max(8px, env(safe-area-inset-bottom))
+                10px;
+        }
+
+        .title {
+            text-align: center;
+            font-size: clamp(20px, 3vw, 30px);
+            font-weight: 800;
+            margin: 2px 0 8px;
+            flex: 0 0 auto;
+        }
+
+        #buttonGrid {
+            flex: 1;
+            min-height: 0;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(5, minmax(0, 1fr));
+
+            gap: 8px;
+        }
+
+        .voiceButton,
+        .sudokuButton {
+            border: none;
+            border-radius: 16px;
+            min-width: 0;
+            min-height: 0;
+            padding: 5px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            cursor: pointer;
+
+            background: #dcecff;
+            color: #172033;
+        }
+
+        .voiceButton:active,
+        .sudokuButton:active {
+            transform: scale(0.97);
+        }
+
+        .sudokuButton {
+            background: #ffe6be;
+        }
+
+        .icon {
+            font-size: clamp(24px, 5vh, 46px);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .english {
+            font-weight: 800;
+            font-size: clamp(14px, 2.2vh, 22px);
+            line-height: 1.05;
+        }
+
+        .tamil {
+            font-weight: 700;
+            font-size: clamp(12px, 1.9vh, 19px);
+            line-height: 1.1;
+            margin-top: 3px;
+        }
+
+        /* -------------------------
+           LANDSCAPE
+        ------------------------- */
+
+        @media (orientation: landscape) {
+
+            #mainScreen {
+                padding-top:
+                    max(5px, env(safe-area-inset-top));
+            }
+
+            .title {
+                font-size: 20px;
+                margin: 0 0 5px;
+            }
+
+            #buttonGrid {
+                grid-template-columns: repeat(4, 1fr);
+                grid-template-rows: repeat(4, minmax(0, 1fr));
+                gap: 7px;
+            }
+
+            .voiceButton,
+            .sudokuButton {
+                border-radius: 13px;
+            }
+
+            .icon {
+                font-size: clamp(22px, 6vh, 39px);
+                margin-bottom: 2px;
+            }
+
+            .english {
+                font-size: clamp(13px, 2.8vh, 19px);
+            }
+
+            .tamil {
+                font-size: clamp(11px, 2.4vh, 16px);
+                margin-top: 2px;
+            }
+        }
+
+        /* -------------------------
+           SUDOKU SCREEN
+        ------------------------- */
+
+        #sudokuScreen {
+            display: none;
+            height: 100dvh;
+            overflow: auto;
+
+            padding:
+                max(8px, env(safe-area-inset-top))
+                12px
+                max(8px, env(safe-area-inset-bottom));
+        }
+
+        .sudokuTop {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .backButton {
+            border: none;
+            border-radius: 12px;
+            background: #dcecff;
+            padding: 10px 16px;
+            font-weight: 800;
+            font-size: 17px;
+        }
+
+        .sudokuTitle {
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        #sudokuArea {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        #sudokuGrid {
+            display: grid;
+            grid-template-columns: repeat(9, 1fr);
+
+            width: min(92vw, 560px);
+            aspect-ratio: 1;
+
+            margin: 6px auto 12px;
+
+            border: 3px solid #172033;
+            background: white;
+        }
+
+        .cell {
+            border: 0.5px solid #aab2bf;
+            background: white;
+            color: #1976d2;
+
+            font-size: clamp(18px, 4vw, 30px);
+            font-weight: 600;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 0;
+        }
+
+        .cell.original {
+            color: #172033;
+            font-weight: 800;
+        }
+
+        .cell.selected {
+            background: #fff0a8;
+        }
+
+        .cell.rightBorder {
+            border-right: 3px solid #172033;
+        }
+
+        .cell.bottomBorder {
+            border-bottom: 3px solid #172033;
+        }
+
+        #numbers {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 7px;
+            max-width: 560px;
+            margin: auto;
+        }
+
+        .numberButton {
+            border: none;
+            border-radius: 11px;
+            background: #dcecff;
+            padding: 12px 5px;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .deleteButton {
+            background: #ffe2b8;
+        }
+
+        #message {
+            text-align: center;
+            min-height: 28px;
+            margin: 10px 0 5px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .sudokuActions {
+            display: flex;
+            gap: 10px;
+            max-width: 560px;
+            margin: auto;
+        }
+
+        .actionButton {
+            flex: 1;
+            border: none;
+            border-radius: 12px;
+            padding: 12px;
+            font-weight: 800;
+            font-size: 17px;
+        }
+
+        .resetButton {
+            background: #e4e6ea;
+        }
+
+        .checkButton {
+            background: #d9f2dd;
+        }
+
+        @media (orientation: landscape) {
+
+            #sudokuArea {
+                max-width: 100%;
+            }
+
+            .sudokuLayout {
+                display: grid;
+                grid-template-columns:
+                    minmax(300px, 55vh)
+                    minmax(300px, 1fr);
+
+                gap: 18px;
+                align-items: center;
+                justify-content: center;
+            }
+
+            #sudokuGrid {
+                width: min(68vh, 500px);
+                margin: auto;
+            }
+
+            #numbers {
+                grid-template-columns: repeat(5, 1fr);
+            }
+
+            .cell {
+                font-size: clamp(16px, 3.5vh, 27px);
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- =====================================
+     VOICEME HOME SCREEN
+===================================== -->
+
+<div id="mainScreen">
+
+    <div class="title">VoiceMe</div>
+
+    <div id="buttonGrid">
+
+        <button class="voiceButton"
+                onclick="speakTamil('எனக்கு தாகமாக இருக்கிறது')">
+            <div class="icon">🥤</div>
+            <div class="english">Thirsty</div>
+            <div class="tamil">தாகமாக இருக்கிறது</div>
+        </button>
+
+
+        <button class="voiceButton"
+                onclick="speakTamil('எனக்கு வலி இருக்கிறது')">
+            <div class="icon">➕</div>
+            <div class="english">Pain</div>
+            <div class="tamil">வலி இருக்கிறது</div>
+        </button>
+
+
+        <button class="voiceButton"
+                onclick="speakTamil('எனக்கு கழிப்பறைக்கு போக வேண்டும்')">
+            <div class="icon">🚻</div>
+            <div class="english">Toilet</div>
+            <div class="tamil">கழிப்பறை</div>
+        </button>
+
+
+        <button class="voiceButton"
+                onclick="speakTamil('எனக்கு பசிக்கிறது')">
+            <div class="icon">🍽️</div>
+            <div class="english">Hungry</div>
+            <div class="tamil">பசிக்கிறது</div>
+        </button>
+
+
+        <button class="voiceButton"
+                onclick="speakTamil('எனக்கு சூடாக இருக்கிறது')">
+            <div class="icon">🔥</div>
+            <div class="english">Hot</div>
+            <div class="tamil">சூடாக இருக்கிறது</div>
+        </button>
+
+
+        <button class="voiceButton"
+                onclick="speakTamil('எனக்கு குளிராக இருக்கிறது')">
+            <div class="icon">❄️</div>
+            <div class="english">Cold</div>
+            <div class="tamil">குளிராக இருக்கிறது</div>
+        </button>
+
+
+        <button class="voiceButton"
+                onclick="speakTamil('எனக்கு சோர்வாக இருக்கிறது')">
+            <div class="icon">🛏️</div>
+            <div class="english">Tired</div>
+            <div class="tamil">சோர்வாக இருக்கிறது</div>
+        </button>
+
+
+        <button class="voiceButton"
+                onclick="speakTamil('என்னை உட்கார வையுங்கள்')">
+            <div class="icon">⬆️</div>
+            <div class="english">Sit Up</div>
+            <div class="tamil">உட்கார வேண்டும்</div>
+        </button>
+
+
+        <button class="voiceButton"
+                onclick="speakTamil('தயவு செய்து என்னை திருப்புங்கள்')">
+            <div class="icon">🔄</div>
+            <div class="english">Turn Me</div>
+            <div class="tamil">என்னை திருப்புங்கள்</div>
+        </button>
+
+
+        <button class="voiceButton"
+                onclick="speakTamil('ஆம்')">
+            <div class="icon">✅</div>
+            <div class="english">Yes</div>
+            <div class="tamil">ஆம்</div>
+        </button>
+
+
+        <button class="voiceButton"
+                onclick="speakTamil('இல்லை')">
+            <div class="icon">❌</div>
+            <div class="english">No</div>
+            <div class="tamil">இல்லை</div>
+        </button>
+
+
+        <button class="voiceButton"
+                onclick="speakTamil('எனக்கு அப்பாவை பார்க்க வேண்டும்')">
+            <div class="icon">👨</div>
+            <div class="english">Appa</div>
+            <div class="tamil">அப்பா வேண்டும்</div>
+        </button>
+
+
+        <button class="voiceButton"
+                onclick="speakTamil('எனக்கு உதவி வேண்டும்')">
+            <div class="icon">🔔</div>
+            <div class="english">Help</div>
+            <div class="tamil">உதவி வேண்டும்</div>
+        </button>
+
+
+        <button class="sudokuButton"
+                onclick="openSudoku()">
+            <div class="icon">🔢</div>
+            <div class="english">Sudoku</div>
+            <div class="tamil">சுடோகு</div>
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================
+     SUDOKU
+===================================== -->
+
+<div id="sudokuScreen">
+
+    <div id="sudokuArea">
+
+        <div class="sudokuTop">
+
+            <button class="backButton"
+                    onclick="closeSudoku()">
+                ‹ VoiceMe
+            </button>
+
+            <div class="sudokuTitle">
+                Sudoku
+            </div>
+
+        </div>
+
+
+        <div class="sudokuLayout">
+
+            <div id="sudokuGrid"></div>
+
+
+            <div>
+
+                <div id="numbers">
+
+                    <button class="numberButton"
+                            onclick="enterNumber(1)">1</button>
+
+                    <button class="numberButton"
+                            onclick="enterNumber(2)">2</button>
+
+                    <button class="numberButton"
+                            onclick="enterNumber(3)">3</button>
+
+                    <button class="numberButton"
+                            onclick="enterNumber(4)">4</button>
+
+                    <button class="numberButton"
+                            onclick="enterNumber(5)">5</button>
+
+                    <button class="numberButton"
+                            onclick="enterNumber(6)">6</button>
+
+                    <button class="numberButton"
+                            onclick="enterNumber(7)">7</button>
+
+                    <button class="numberButton"
+                            onclick="enterNumber(8)">8</button>
+
+                    <button class="numberButton"
+                            onclick="enterNumber(9)">9</button>
+
+                    <button class="numberButton deleteButton"
+                            onclick="clearCell()">
+                        ⌫
+                    </button>
+
+                </div>
+
+
+                <div id="message"></div>
+
+
+                <div class="sudokuActions">
+
+                    <button class="actionButton resetButton"
+                            onclick="resetSudoku()">
+                        Reset
+                    </button>
+
+                    <button class="actionButton checkButton"
+                            onclick="checkSudoku()">
+                        Check
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    /* =====================================
+       TAMIL SPEECH
+    ===================================== */
+
+    function speakTamil(text) {
+
+        if (!("speechSynthesis" in window)) {
+            alert("Speech is not supported on this device.");
+            return;
+        }
+
+        window.speechSynthesis.cancel();
+
+        const speech =
+            new SpeechSynthesisUtterance(text);
+
+        const voices =
+            window.speechSynthesis.getVoices();
+
+        const tamilVoice =
+            voices.find(
+                voice =>
+                    voice.lang.toLowerCase() === "ta-in"
+            )
+            ||
+            voices.find(
+                voice =>
+                    voice.lang.toLowerCase().startsWith("ta")
+            );
+
+        if (tamilVoice) {
+            speech.voice = tamilVoice;
+        }
+
+        speech.lang = "ta-IN";
+        speech.rate = 0.85;
+        speech.volume = 1;
+
+        window.speechSynthesis.speak(speech);
+    }
+
+
+    /*
+       iOS may load voices after the page.
+       Calling getVoices again helps make them available.
+    */
+
+    if ("speechSynthesis" in window) {
+
+        window.speechSynthesis.onvoiceschanged = () => {
+            window.speechSynthesis.getVoices();
+        };
+
+    }
+
+
+    /* =====================================
+       SCREEN NAVIGATION
+    ===================================== */
+
+    function openSudoku() {
+
+        document.getElementById("mainScreen")
+            .style.display = "none";
+
+        document.getElementById("sudokuScreen")
+            .style.display = "block";
+
+        renderSudoku();
+    }
+
+
+    function closeSudoku() {
+
+        document.getElementById("sudokuScreen")
+            .style.display = "none";
+
+        document.getElementById("mainScreen")
+            .style.display = "flex";
+
+        window.speechSynthesis.cancel();
+    }
+
+
+    /* =====================================
+       SUDOKU DATA
+    ===================================== */
+
+    const originalPuzzle = [
+
+        [5,3,0, 0,7,0, 0,0,0],
+        [6,0,0, 1,9,5, 0,0,0],
+        [0,9,8, 0,0,0, 0,6,0],
+
+        [8,0,0, 0,6,0, 0,0,3],
+        [4,0,0, 8,0,3, 0,0,1],
+        [7,0,0, 0,2,0, 0,0,6],
+
+        [0,6,0, 0,0,0, 2,8,0],
+        [0,0,0, 4,1,9, 0,0,5],
+        [0,0,0, 0,8,0, 0,7,9]
+
+    ];
+
+
+    const solution = [
+
+        [5,3,4, 6,7,8, 9,1,2],
+        [6,7,2, 1,9,5, 3,4,8],
+        [1,9,8, 3,4,2, 5,6,7],
+
+        [8,5,9, 7,6,1, 4,2,3],
+        [4,2,6, 8,5,3, 7,9,1],
+        [7,1,3, 9,2,4, 8,5,6],
+
+        [9,6,1, 5,3,7, 2,8,4],
+        [2,8,7, 4,1,9, 6,3,5],
+        [3,4,5, 2,8,6, 1,7,9]
+
+    ];
+
+
+    let board =
+        originalPuzzle.map(row => [...row]);
+
+    let selectedRow = null;
+    let selectedColumn = null;
+
+
+    /* =====================================
+       CREATE SUDOKU GRID
+    ===================================== */
+
+    function renderSudoku() {
+
+        const grid =
+            document.getElementById("sudokuGrid");
+
+        grid.innerHTML = "";
+
+
+        for (let row = 0; row < 9; row++) {
+
+            for (let column = 0;
+                 column < 9;
+                 column++) {
+
+                const cell =
+                    document.createElement("button");
+
+                cell.className = "cell";
+
+
+                if (originalPuzzle[row][column] !== 0) {
+
+                    cell.classList.add("original");
+
+                }
+
+
+                if (
+                    selectedRow === row &&
+                    selectedColumn === column
+                ) {
+
+                    cell.classList.add("selected");
+
+                }
+
+
+                if (
+                    column === 2 ||
+                    column === 5
+                ) {
+
+                    cell.classList.add("rightBorder");
+
+                }
+
+
+                if (
+                    row === 2 ||
+                    row === 5
+                ) {
+
+                    cell.classList.add("bottomBorder");
+
+                }
+
+
+                const value =
+                    board[row][column];
+
+                cell.textContent =
+                    value === 0 ? "" : value;
+
+
+                cell.addEventListener(
+                    "click",
+                    () => selectCell(row, column)
+                );
+
+
+                grid.appendChild(cell);
+            }
+
+        }
+
+    }
+
+
+    function selectCell(row, column) {
+
+        if (
+            originalPuzzle[row][column] !== 0
+        ) {
+            return;
+        }
+
+        selectedRow = row;
+        selectedColumn = column;
+
+        document.getElementById("message")
+            .textContent = "";
+
+        renderSudoku();
+    }
+
+
+    /* =====================================
+       ENTER NUMBERS
+    ===================================== */
+
+    function enterNumber(number) {
+
+        if (
+            selectedRow === null ||
+            selectedColumn === null
+        ) {
+
+            document.getElementById("message")
+                .textContent =
+                "Tap an empty square first.";
+
+            return;
+        }
+
+
+        board[selectedRow][selectedColumn] =
+            number;
+
+        document.getElementById("message")
+            .textContent = "";
+
+        renderSudoku();
+    }
+
+
+    function clearCell() {
+
+        if (
+            selectedRow === null ||
+            selectedColumn === null
+        ) {
+            return;
+        }
+
+        board[selectedRow][selectedColumn] = 0;
+
+        renderSudoku();
+    }
+
+
+    /* =====================================
+       RESET
+    ===================================== */
+
+    function resetSudoku() {
+
+        board =
+            originalPuzzle.map(row => [...row]);
+
+        selectedRow = null;
+        selectedColumn = null;
+
+        document.getElementById("message")
+            .textContent =
+            "Puzzle reset.";
+
+        renderSudoku();
+    }
+
+
+    /* =====================================
+       CHECK ANSWERS
+    ===================================== */
+
+    function checkSudoku() {
+
+        let hasWrong = false;
+        let hasBlank = false;
+
+
+        for (let row = 0; row < 9; row++) {
+
+            for (let column = 0;
+                 column < 9;
+                 column++) {
+
+                if (
+                    board[row][column] === 0
+                ) {
+
+                    hasBlank = true;
+
+                }
+                else if (
+                    board[row][column] !==
+                    solution[row][column]
+                ) {
+
+                    hasWrong = true;
+
+                }
+
+            }
+
+        }
+
+
+        const message =
+            document.getElementById("message");
+
+
+        if (!hasWrong && !hasBlank) {
+
+            message.textContent =
+                "Excellent! Puzzle completed! 🎉";
+
+        }
+        else if (hasWrong) {
+
+            message.textContent =
+                "Some numbers need another look.";
+
+        }
+        else {
+
+            message.textContent =
+                "Everything entered so far is correct.";
+
+        }
+
+    }
+
+
+    /* =====================================
+       SERVICE WORKER
+    ===================================== */
+
+    if ("serviceWorker" in navigator) {
+
+        window.addEventListener(
+            "load",
+            () => {
+
+                navigator.serviceWorker
+                    .register("./service-worker.js")
+                    .catch(error => {
+                        console.log(
+                            "Service worker error:",
+                            error
+                        );
+                    });
+
+            }
+        );
+
+    }
+
+</script>
+
+</body>
+</html>
