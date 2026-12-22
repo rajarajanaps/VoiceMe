@@ -28,34 +28,34 @@
 
         :root {
             --wine: #7A1734;
-            --wine-dark: #541025;
+            --wine-dark: #581126;
 
-            --purple: #4B2A67;
-            --purple-soft: #F1EBF5;
+            --purple: #56316F;
+            --purple-soft: #F2EBF6;
 
-            --blue: #3267D6;
-            --blue-soft: #EDF3FF;
+            --blue: #2869C7;
+            --blue-soft: #EAF3FF;
 
-            --green: #287A54;
-            --green-soft: #EAF6F0;
+            --green: #277A50;
+            --green-soft: #E7F5EC;
 
-            --red: #B33A49;
-            --red-soft: #FCEDEF;
+            --red: #B5394A;
+            --red-soft: #FBEAEC;
 
-            --orange: #B65D22;
-            --orange-soft: #FFF2E8;
+            --amber: #B26A20;
+            --amber-soft: #FFF0DB;
 
-            --background: #FAF8FA;
+            --background: #F8F6F8;
             --card: #FFFFFF;
 
-            --text: #24212A;
-            --muted: #716C77;
+            --text: #242028;
+            --muted: #69636D;
 
-            --border: #EAE5EB;
+            --border: #E7E1E7;
 
             --shadow:
                 0 3px 12px
-                rgba(60, 30, 50, 0.06);
+                rgba(55, 30, 50, 0.07);
         }
 
 
@@ -101,10 +101,10 @@
             flex-direction: column;
 
             padding:
-                max(10px, env(safe-area-inset-top))
-                14px
-                max(12px, env(safe-area-inset-bottom))
-                14px;
+                max(9px, env(safe-area-inset-top))
+                12px
+                max(10px, env(safe-area-inset-bottom))
+                12px;
         }
 
 
@@ -115,44 +115,37 @@
             align-items: center;
             justify-content: space-between;
 
-            margin-bottom: 12px;
+            margin-bottom: 9px;
 
-            padding:
-                2px
-                4px;
-        }
-
-
-        .brand {
-            display: flex;
-            flex-direction: column;
+            padding: 1px 4px;
         }
 
 
         .brandTitle {
-            font-size: 28px;
+            font-size: 26px;
             line-height: 1;
             font-weight: 800;
 
-            letter-spacing: -0.7px;
+            letter-spacing: -0.6px;
 
             color: var(--wine);
         }
 
 
         .brandSubtitle {
-            margin-top: 4px;
+            margin-top: 3px;
 
-            font-size: 13px;
+            font-size: 12px;
+
             color: var(--muted);
         }
 
 
         .brandMark {
-            width: 40px;
-            height: 40px;
+            width: 37px;
+            height: 37px;
 
-            border-radius: 13px;
+            border-radius: 12px;
 
             display: flex;
             align-items: center;
@@ -166,18 +159,19 @@
                 );
 
             box-shadow:
-                0 5px 15px
+                0 4px 12px
                 rgba(90, 20, 60, 0.18);
         }
 
 
         .brandMark svg {
-            width: 22px;
-            height: 22px;
-
+            width: 21px;
+            height: 21px;
             stroke: white;
         }
 
+
+        /* 16 tiles = perfect 4 x 4 */
 
         #buttonGrid {
             flex: 1;
@@ -186,21 +180,24 @@
             display: grid;
 
             grid-template-columns:
-                repeat(3, 1fr);
+                repeat(4, minmax(0, 1fr));
 
             grid-template-rows:
-                repeat(5, minmax(0, 1fr));
+                repeat(4, minmax(0, 1fr));
 
-            gap: 10px;
+            gap: 8px;
         }
 
 
         .voiceButton,
         .activityButton {
-            border: 1px solid var(--border);
+            border:
+                1px solid
+                var(--border);
+
             outline: none;
 
-            border-radius: 19px;
+            border-radius: 18px;
 
             background: var(--card);
 
@@ -211,7 +208,7 @@
             min-width: 0;
             min-height: 0;
 
-            padding: 7px 6px;
+            padding: 5px 3px;
 
             display: flex;
             flex-direction: column;
@@ -233,16 +230,21 @@
             transform: scale(0.96);
 
             box-shadow:
-                0 1px 5px
-                rgba(60, 30, 50, 0.08);
+                0 1px 4px
+                rgba(55, 30, 50, 0.08);
         }
 
 
-        .iconBox {
-            width: clamp(34px, 5.2vh, 52px);
-            height: clamp(34px, 5.2vh, 52px);
+        /*
+           Icon backgrounds are intentionally
+           large and coloured to aid recognition.
+        */
 
-            border-radius: 14px;
+        .iconBox {
+            width: clamp(42px, 6.3vh, 64px);
+            height: clamp(42px, 6.3vh, 64px);
+
+            border-radius: 17px;
 
             display: flex;
             align-items: center;
@@ -250,14 +252,15 @@
 
             margin-bottom: 5px;
 
-            background: var(--purple-soft);
-            color: var(--purple);
+            position: relative;
+
+            flex: 0 0 auto;
         }
 
 
         .iconBox svg {
-            width: 60%;
-            height: 60%;
+            width: 72%;
+            height: 72%;
 
             fill: none;
 
@@ -271,12 +274,12 @@
 
 
         .english {
-            font-weight: 750;
+            font-weight: 800;
 
             font-size:
-                clamp(13px, 2.1vh, 19px);
+                clamp(12px, 2vh, 18px);
 
-            line-height: 1.05;
+            line-height: 1.02;
 
             letter-spacing: -0.15px;
         }
@@ -285,10 +288,10 @@
         .tamil {
             margin-top: 3px;
 
-            font-weight: 600;
+            font-weight: 650;
 
             font-size:
-                clamp(11px, 1.65vh, 15px);
+                clamp(9px, 1.45vh, 14px);
 
             line-height: 1.08;
 
@@ -300,7 +303,9 @@
         }
 
 
-        /* Different categories */
+        /* =====================================
+           COLOUR GROUPS
+        ===================================== */
 
         .care .iconBox {
             background: var(--blue-soft);
@@ -327,8 +332,14 @@
 
 
         .family .iconBox {
-            background: #F8EDF2;
+            background: #F7E8EE;
             color: var(--wine);
+        }
+
+
+        .urgent .iconBox {
+            background: var(--amber-soft);
+            color: var(--amber);
         }
 
 
@@ -336,11 +347,11 @@
             background:
                 linear-gradient(
                     145deg,
-                    #FFF7F2,
-                    #F7EFF8
+                    #FFF8F4,
+                    #F6EEF7
                 );
 
-            border-color: #EDDFE7;
+            border-color: #E8DBE3;
         }
 
 
@@ -364,20 +375,20 @@
 
             #mainScreen {
                 padding:
-                    max(6px, env(safe-area-inset-top))
-                    12px
-                    max(7px, env(safe-area-inset-bottom))
-                    12px;
+                    max(5px, env(safe-area-inset-top))
+                    11px
+                    max(6px, env(safe-area-inset-bottom))
+                    11px;
             }
 
 
             .header {
-                margin-bottom: 7px;
+                margin-bottom: 6px;
             }
 
 
             .brandTitle {
-                font-size: 21px;
+                font-size: 20px;
             }
 
 
@@ -387,8 +398,8 @@
 
 
             .brandMark {
-                width: 32px;
-                height: 32px;
+                width: 31px;
+                height: 31px;
 
                 border-radius: 10px;
             }
@@ -401,13 +412,7 @@
 
 
             #buttonGrid {
-                grid-template-columns:
-                    repeat(4, 1fr);
-
-                grid-template-rows:
-                    repeat(4, minmax(0, 1fr));
-
-                gap: 8px;
+                gap: 7px;
             }
 
 
@@ -415,15 +420,15 @@
             .activityButton {
                 border-radius: 15px;
 
-                padding: 4px;
+                padding: 3px;
             }
 
 
             .iconBox {
-                width: clamp(30px, 6vh, 43px);
-                height: clamp(30px, 6vh, 43px);
+                width: clamp(34px, 7vh, 49px);
+                height: clamp(34px, 7vh, 49px);
 
-                border-radius: 12px;
+                border-radius: 13px;
 
                 margin-bottom: 3px;
             }
@@ -431,13 +436,13 @@
 
             .english {
                 font-size:
-                    clamp(12px, 2.6vh, 17px);
+                    clamp(11px, 2.7vh, 17px);
             }
 
 
             .tamil {
                 font-size:
-                    clamp(10px, 2.1vh, 14px);
+                    clamp(8px, 1.95vh, 12px);
 
                 margin-top: 2px;
             }
@@ -481,7 +486,9 @@
 
 
         .backButton {
-            border: 1px solid var(--border);
+            border:
+                1px solid
+                var(--border);
 
             background: white;
 
@@ -498,12 +505,6 @@
         }
 
 
-        .sudokuHeading {
-            display: flex;
-            flex-direction: column;
-        }
-
-
         .sudokuTitle {
             font-size: 24px;
             font-weight: 800;
@@ -514,13 +515,7 @@
 
         .sudokuSubtitle {
             font-size: 12px;
-
             color: var(--muted);
-        }
-
-
-        .sudokuLayout {
-            display: block;
         }
 
 
@@ -530,7 +525,8 @@
             grid-template-columns:
                 repeat(9, 1fr);
 
-            width: min(92vw, 560px);
+            width:
+                min(92vw, 560px);
 
             aspect-ratio: 1;
 
@@ -624,9 +620,7 @@
 
             color: var(--wine);
 
-            padding:
-                13px
-                5px;
+            padding: 13px 5px;
 
             font-size: 23px;
             font-weight: 800;
@@ -636,8 +630,8 @@
 
 
         .deleteButton {
-            background: var(--orange-soft);
-            color: var(--orange);
+            background: var(--amber-soft);
+            color: var(--amber);
         }
 
 
@@ -647,8 +641,7 @@
             min-height: 29px;
 
             margin:
-                11px
-                0
+                11px 0
                 6px;
 
             font-size: 17px;
@@ -716,7 +709,8 @@
 
 
             #sudokuGrid {
-                width: min(68vh, 500px);
+                width:
+                    min(68vh, 500px);
 
                 margin: auto;
             }
@@ -736,15 +730,12 @@
 <body>
 
 
-<!-- =====================================
-     HOME SCREEN
-===================================== -->
-
 <div id="mainScreen">
+
 
     <div class="header">
 
-        <div class="brand">
+        <div>
 
             <div class="brandTitle">
                 VoiceMe
@@ -784,11 +775,11 @@
     <div id="buttonGrid">
 
 
-        <!-- THIRSTY -->
+        <!-- THIRSTY - glass with water -->
 
         <button class="voiceButton care"
                 onclick="speakTamil(
-                'எனக்கு தாகமாக இருக்கிறது'
+                    'எனக்கு தாகமாக இருக்கிறது'
                 )">
 
             <div class="iconBox">
@@ -796,10 +787,19 @@
                 <svg viewBox="0 0 24 24">
 
                     <path
-                        d="M12 3
-                           C12 3 6.5 9.3 6.5 13.5
-                           A5.5 5.5 0 0 0 17.5 13.5
-                           C17.5 9.3 12 3 12 3Z">
+                        d="M6 4h12l-1.3 16H7.3Z">
+                    </path>
+
+                    <path
+                        d="M7 11h10">
+                    </path>
+
+                    <path
+                        d="M14 3l3-2">
+                    </path>
+
+                    <path
+                        d="M15 3l-2 8">
                     </path>
 
                 </svg>
@@ -818,19 +818,33 @@
 
 
 
-        <!-- PAIN -->
+        <!-- PAIN - face -->
 
-        <button class="voiceButton care"
+        <button class="voiceButton urgent"
                 onclick="speakTamil(
-                'எனக்கு வலி இருக்கிறது'
+                    'எனக்கு வலி இருக்கிறது'
                 )">
 
             <div class="iconBox">
 
                 <svg viewBox="0 0 24 24">
 
-                    <path d="M12 5v14"></path>
-                    <path d="M5 12h14"></path>
+                    <circle
+                        cx="12"
+                        cy="12"
+                        r="8">
+                    </circle>
+
+                    <path d="M8 9l2 1"></path>
+                    <path d="M16 9l-2 1"></path>
+
+                    <path
+                        d="M8.5 16
+                           c2-2 5-2 7 0">
+                    </path>
+
+                    <path d="M19 4l2-2"></path>
+                    <path d="M20 6h3"></path>
 
                 </svg>
 
@@ -852,25 +866,25 @@
 
         <button class="voiceButton care"
                 onclick="speakTamil(
-                'எனக்கு கழிப்பறைக்கு போக வேண்டும்'
+                    'எனக்கு கழிப்பறைக்கு போக வேண்டும்'
                 )">
 
             <div class="iconBox">
 
                 <svg viewBox="0 0 24 24">
 
-                    <path d="M7 3v8"></path>
-                    <path d="M7 11h10"></path>
-                    <path d="M17 7v4"></path>
+                    <path d="M7 4v8"></path>
 
                     <path
-                        d="M5 11h14
-                           c0 5-2.4 8-7 8
-                           s-7-3-7-8Z">
+                        d="M7 12h11
+                           c0 5-2 8-6 8
+                           s-6-3-6-8Z">
                     </path>
 
-                    <path d="M10 19v2"></path>
-                    <path d="M14 19v2"></path>
+                    <path d="M17 7v5"></path>
+
+                    <path d="M10 20v2"></path>
+                    <path d="M15 20v2"></path>
 
                 </svg>
 
@@ -892,26 +906,27 @@
 
         <button class="voiceButton care"
                 onclick="speakTamil(
-                'எனக்கு பசிக்கிறது'
+                    'எனக்கு பசிக்கிறது'
                 )">
 
             <div class="iconBox">
 
                 <svg viewBox="0 0 24 24">
 
-                    <path d="M7 3v7"></path>
-                    <path d="M4 3v5"></path>
-                    <path d="M10 3v5"></path>
+                    <circle
+                        cx="12"
+                        cy="12"
+                        r="6">
+                    </circle>
 
-                    <path d="M4 8h6"></path>
-                    <path d="M7 8v13"></path>
+                    <path d="M12 9a3 3 0 0 0-3 3"></path>
 
-                    <path
-                        d="M16 3
-                           c2 3 2 7 0 9">
-                    </path>
+                    <path d="M3 4v16"></path>
+                    <path d="M1 4v5"></path>
+                    <path d="M5 4v5"></path>
 
-                    <path d="M16 12v9"></path>
+                    <path d="M21 4v16"></path>
+                    <path d="M18 4v7h3"></path>
 
                 </svg>
 
@@ -933,7 +948,7 @@
 
         <button class="voiceButton comfort"
                 onclick="speakTamil(
-                'எனக்கு சூடாக இருக்கிறது'
+                    'எனக்கு சூடாக இருக்கிறது'
                 )">
 
             <div class="iconBox">
@@ -946,17 +961,17 @@
                         r="4">
                     </circle>
 
-                    <path d="M12 2v2"></path>
-                    <path d="M12 20v2"></path>
+                    <path d="M12 2v3"></path>
+                    <path d="M12 19v3"></path>
 
-                    <path d="M4.9 4.9l1.4 1.4"></path>
-                    <path d="M17.7 17.7l1.4 1.4"></path>
+                    <path d="M2 12h3"></path>
+                    <path d="M19 12h3"></path>
 
-                    <path d="M2 12h2"></path>
-                    <path d="M20 12h2"></path>
+                    <path d="M5 5l2 2"></path>
+                    <path d="M17 17l2 2"></path>
 
-                    <path d="M4.9 19.1l1.4-1.4"></path>
-                    <path d="M17.7 6.3l1.4-1.4"></path>
+                    <path d="M19 5l-2 2"></path>
+                    <path d="M7 17l-2 2"></path>
 
                 </svg>
 
@@ -978,7 +993,7 @@
 
         <button class="voiceButton comfort"
                 onclick="speakTamil(
-                'எனக்கு குளிராக இருக்கிறது'
+                    'எனக்கு குளிராக இருக்கிறது'
                 )">
 
             <div class="iconBox">
@@ -986,10 +1001,14 @@
                 <svg viewBox="0 0 24 24">
 
                     <path d="M12 2v20"></path>
+
                     <path d="M4 7l16 10"></path>
+
                     <path d="M4 17L20 7"></path>
 
                     <path d="M9 4l3 3 3-3"></path>
+
+                    <path d="M9 20l3-3 3 3"></path>
 
                 </svg>
 
@@ -1011,28 +1030,26 @@
 
         <button class="voiceButton comfort"
                 onclick="speakTamil(
-                'எனக்கு சோர்வாக இருக்கிறது'
+                    'எனக்கு சோர்வாக இருக்கிறது'
                 )">
 
             <div class="iconBox">
 
                 <svg viewBox="0 0 24 24">
 
-                    <path
-                        d="M3 18v-8">
-                    </path>
+                    <path d="M3 18V9"></path>
 
-                    <path
-                        d="M3 15h18">
-                    </path>
+                    <path d="M3 15h18"></path>
 
                     <path
                         d="M7 10h4
-                           a3 3 0 0 1 3 3v2">
+                           c2 0 4 2 4 5">
                     </path>
 
                     <path d="M5 18v2"></path>
                     <path d="M19 18v2"></path>
+
+                    <path d="M17 5h3l-3 3h3"></path>
 
                 </svg>
 
@@ -1054,7 +1071,7 @@
 
         <button class="voiceButton comfort"
                 onclick="speakTamil(
-                'என்னை உட்கார வையுங்கள்'
+                    'என்னை உட்கார வையுங்கள்'
                 )">
 
             <div class="iconBox">
@@ -1062,20 +1079,24 @@
                 <svg viewBox="0 0 24 24">
 
                     <circle
-                        cx="9"
+                        cx="8"
                         cy="6"
                         r="2">
                     </circle>
 
-                    <path d="M9 8v6"></path>
+                    <path d="M8 8v6"></path>
 
-                    <path d="M9 11l4 3"></path>
+                    <path d="M8 11l5 3"></path>
 
-                    <path d="M13 14h5"></path>
+                    <path d="M13 14h6"></path>
 
-                    <path d="M5 20h14"></path>
+                    <path d="M8 14l-3 6"></path>
 
-                    <path d="M9 14l-3 6"></path>
+                    <path d="M4 20h16"></path>
+
+                    <path d="M16 10v-5"></path>
+
+                    <path d="M14 7l2-2 2 2"></path>
 
                 </svg>
 
@@ -1097,19 +1118,32 @@
 
         <button class="voiceButton comfort"
                 onclick="speakTamil(
-                'தயவு செய்து என்னை திருப்புங்கள்'
+                    'தயவு செய்து என்னை திருப்புங்கள்'
                 )">
 
             <div class="iconBox">
 
                 <svg viewBox="0 0 24 24">
 
+                    <circle
+                        cx="10"
+                        cy="8"
+                        r="2">
+                    </circle>
+
                     <path
-                        d="M20 7h-6
-                           a7 7 0 1 0 6 10">
+                        d="M7 11
+                           c2-2 6-1 7 2">
                     </path>
 
-                    <path d="M17 4l3 3-3 3"></path>
+                    <path d="M4 18h15"></path>
+
+                    <path
+                        d="M18 7
+                           c3 3 2 7-1 9">
+                    </path>
+
+                    <path d="M16 5l2 2-2 2"></path>
 
                 </svg>
 
@@ -1136,8 +1170,14 @@
 
                 <svg viewBox="0 0 24 24">
 
+                    <circle
+                        cx="12"
+                        cy="12"
+                        r="9">
+                    </circle>
+
                     <path
-                        d="M5 12l4 4 10-10">
+                        d="M7 12l3 3 7-7">
                     </path>
 
                 </svg>
@@ -1165,8 +1205,14 @@
 
                 <svg viewBox="0 0 24 24">
 
-                    <path d="M6 6l12 12"></path>
-                    <path d="M18 6L6 18"></path>
+                    <circle
+                        cx="12"
+                        cy="12"
+                        r="9">
+                    </circle>
+
+                    <path d="M8 8l8 8"></path>
+                    <path d="M16 8l-8 8"></path>
 
                 </svg>
 
@@ -1188,7 +1234,7 @@
 
         <button class="voiceButton family"
                 onclick="speakTamil(
-                'எனக்கு அப்பாவை பார்க்க வேண்டும்'
+                    'எனக்கு அப்பாவை பார்க்க வேண்டும்'
                 )">
 
             <div class="iconBox">
@@ -1197,15 +1243,17 @@
 
                     <circle
                         cx="12"
-                        cy="8"
+                        cy="7"
                         r="3">
                     </circle>
 
                     <path
                         d="M5 21
-                           c0-4 3-7 7-7
-                           s7 3 7 7">
+                           c0-5 3-8 7-8
+                           s7 3 7 8">
                     </path>
+
+                    <path d="M9 5c1-2 5-2 6 0"></path>
 
                 </svg>
 
@@ -1227,7 +1275,7 @@
 
         <button class="voiceButton family"
                 onclick="speakTamil(
-                'எனக்கு சௌந்தரை பார்க்க வேண்டும்'
+                    'எனக்கு சௌந்தரை பார்க்க வேண்டும்'
                 )">
 
             <div class="iconBox">
@@ -1236,18 +1284,18 @@
 
                     <circle
                         cx="12"
-                        cy="8"
+                        cy="7"
                         r="3">
                     </circle>
 
                     <path
                         d="M5 21
-                           c0-4 3-7 7-7
-                           s7 3 7 7">
+                           c0-5 3-8 7-8
+                           s7 3 7 8">
                     </path>
 
-                    <path d="M18 5v4"></path>
-                    <path d="M16 7h4"></path>
+                    <path d="M17 3v5"></path>
+                    <path d="M14.5 5.5h5"></path>
 
                 </svg>
 
@@ -1267,9 +1315,9 @@
 
         <!-- HELP -->
 
-        <button class="voiceButton care"
+        <button class="voiceButton urgent"
                 onclick="speakTamil(
-                'எனக்கு உதவி வேண்டும்'
+                    'எனக்கு உதவி வேண்டும்'
                 )">
 
             <div class="iconBox">
@@ -1277,16 +1325,15 @@
                 <svg viewBox="0 0 24 24">
 
                     <path
-                        d="M18 8
+                        d="M18 9
                            a6 6 0 0 0-12 0
-                           c0 7-3 7-3 9
-                           h18
-                           c0-2-3-2-3-9">
+                           c0 6-3 7-3 9h18
+                           c0-2-3-3-3-9">
                     </path>
 
-                    <path
-                        d="M10 20h4">
-                    </path>
+                    <path d="M10 21h4"></path>
+
+                    <path d="M12 3V1"></path>
 
                 </svg>
 
@@ -1298,6 +1345,55 @@
 
             <div class="tamil">
                 உதவி வேண்டும்
+            </div>
+
+        </button>
+
+
+
+        <!-- MOUTH DRY -->
+
+        <button class="voiceButton urgent"
+                onclick="speakTamil(
+                    'என் வாய் உலர்ந்து இருக்கிறது'
+                )">
+
+            <div class="iconBox">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path
+                        d="M4 12
+                           c3-3 5-4 8-1
+                           c3-3 5-2 8 1
+                           c-4 5-12 5-16 0Z">
+                    </path>
+
+                    <path
+                        d="M9 14h6">
+                    </path>
+
+                    <path
+                        d="M18 4
+                           c0 0-2 2.5-2 4
+                           a2 2 0 0 0 4 0
+                           c0-1.5-2-4-2-4Z">
+                    </path>
+
+                    <path
+                        d="M15 3l6 7">
+                    </path>
+
+                </svg>
+
+            </div>
+
+            <div class="english">
+                Mouth Dry
+            </div>
+
+            <div class="tamil">
+                வாய் உலருகிறது
             </div>
 
         </button>
@@ -1327,6 +1423,30 @@
                     <path d="M3 9h18"></path>
                     <path d="M3 15h18"></path>
 
+                    <circle
+                        cx="6"
+                        cy="6"
+                        r="0.8"
+                        fill="currentColor"
+                        stroke="none">
+                    </circle>
+
+                    <circle
+                        cx="12"
+                        cy="12"
+                        r="0.8"
+                        fill="currentColor"
+                        stroke="none">
+                    </circle>
+
+                    <circle
+                        cx="18"
+                        cy="18"
+                        r="0.8"
+                        fill="currentColor"
+                        stroke="none">
+                    </circle>
+
                 </svg>
 
             </div>
@@ -1349,12 +1469,13 @@
 
 
 <!-- =====================================
-     SUDOKU SCREEN
+     SUDOKU
 ===================================== -->
 
 <div id="sudokuScreen">
 
     <div id="sudokuArea">
+
 
         <div class="sudokuHeader">
 
@@ -1367,7 +1488,7 @@
             </button>
 
 
-            <div class="sudokuHeading">
+            <div>
 
                 <div class="sudokuTitle">
                     Sudoku
@@ -1382,6 +1503,7 @@
         </div>
 
 
+
         <div class="sudokuLayout">
 
 
@@ -1393,70 +1515,65 @@
 
                 <div id="numbers">
 
-                    <button
-                        class="numberButton"
-                        onclick="enterNumber(1)">
+                    <button class="numberButton"
+                            onclick="enterNumber(1)">
                         1
                     </button>
 
-                    <button
-                        class="numberButton"
-                        onclick="enterNumber(2)">
+                    <button class="numberButton"
+                            onclick="enterNumber(2)">
                         2
                     </button>
 
-                    <button
-                        class="numberButton"
-                        onclick="enterNumber(3)">
+                    <button class="numberButton"
+                            onclick="enterNumber(3)">
                         3
                     </button>
 
-                    <button
-                        class="numberButton"
-                        onclick="enterNumber(4)">
+                    <button class="numberButton"
+                            onclick="enterNumber(4)">
                         4
                     </button>
 
-                    <button
-                        class="numberButton"
-                        onclick="enterNumber(5)">
+                    <button class="numberButton"
+                            onclick="enterNumber(5)">
                         5
                     </button>
 
-                    <button
-                        class="numberButton"
-                        onclick="enterNumber(6)">
+                    <button class="numberButton"
+                            onclick="enterNumber(6)">
                         6
                     </button>
 
-                    <button
-                        class="numberButton"
-                        onclick="enterNumber(7)">
+                    <button class="numberButton"
+                            onclick="enterNumber(7)">
                         7
                     </button>
 
-                    <button
-                        class="numberButton"
-                        onclick="enterNumber(8)">
+                    <button class="numberButton"
+                            onclick="enterNumber(8)">
                         8
                     </button>
 
-                    <button
-                        class="numberButton"
-                        onclick="enterNumber(9)">
+                    <button class="numberButton"
+                            onclick="enterNumber(9)">
                         9
                     </button>
 
                     <button
                         class="numberButton deleteButton"
                         onclick="clearCell()">
+
                         ⌫
+
                     </button>
 
                 </div>
 
 
+
                 <div id="message"></div>
+
 
 
                 <div class="sudokuActions">
@@ -1480,9 +1597,12 @@
 
                 </div>
 
+
             </div>
 
+
         </div>
+
 
     </div>
 
@@ -1494,9 +1614,8 @@
 
 
     /* =====================================
-       TAMIL SPEECH
+       SPEECH
     ===================================== */
-
 
     function speakTamil(text) {
 
@@ -1524,15 +1643,15 @@
         const tamilVoice =
             voices.find(
                 voice =>
-                    voice.lang.toLowerCase() ===
-                    "ta-in"
+                    voice.lang.toLowerCase()
+                    === "ta-in"
             )
             ||
             voices.find(
                 voice =>
                     voice.lang
-                        .toLowerCase()
-                        .startsWith("ta")
+                    .toLowerCase()
+                    .startsWith("ta")
             );
 
 
@@ -1551,8 +1670,8 @@
         window.speechSynthesis.speak(
             utterance
         );
-
     }
+
 
 
     if ("speechSynthesis" in window) {
@@ -1573,7 +1692,6 @@
        NAVIGATION
     ===================================== */
 
-
     function openSudoku() {
 
         document
@@ -1587,7 +1705,6 @@
 
 
         renderSudoku();
-
     }
 
 
@@ -1607,7 +1724,6 @@
         if ("speechSynthesis" in window) {
             window.speechSynthesis.cancel();
         }
-
     }
 
 
@@ -1616,27 +1732,18 @@
        SUDOKU DATA
     ===================================== */
 
-
     const originalPuzzle = [
 
         [5,3,0, 0,7,0, 0,0,0],
-
         [6,0,0, 1,9,5, 0,0,0],
-
         [0,9,8, 0,0,0, 0,6,0],
 
-
         [8,0,0, 0,6,0, 0,0,3],
-
         [4,0,0, 8,0,3, 0,0,1],
-
         [7,0,0, 0,2,0, 0,0,6],
 
-
         [0,6,0, 0,0,0, 2,8,0],
-
         [0,0,0, 4,1,9, 0,0,5],
-
         [0,0,0, 0,8,0, 0,7,9]
 
     ];
@@ -1646,23 +1753,15 @@
     const solution = [
 
         [5,3,4, 6,7,8, 9,1,2],
-
         [6,7,2, 1,9,5, 3,4,8],
-
         [1,9,8, 3,4,2, 5,6,7],
 
-
         [8,5,9, 7,6,1, 4,2,3],
-
         [4,2,6, 8,5,3, 7,9,1],
-
         [7,1,3, 9,2,4, 8,5,6],
 
-
         [9,6,1, 5,3,7, 2,8,4],
-
         [2,8,7, 4,1,9, 6,3,5],
-
         [3,4,5, 2,8,6, 1,7,9]
 
     ];
@@ -1684,7 +1783,6 @@
     /* =====================================
        RENDER SUDOKU
     ===================================== */
-
 
     function renderSudoku() {
 
@@ -1774,8 +1872,8 @@
 
                 cell.textContent =
                     value === 0
-                        ? ""
-                        : value;
+                    ? ""
+                    : value;
 
 
                 cell.addEventListener(
@@ -1822,14 +1920,8 @@
 
 
         renderSudoku();
-
     }
 
-
-
-    /* =====================================
-       ENTER NUMBER
-    ===================================== */
 
 
     function enterNumber(number) {
@@ -1860,7 +1952,6 @@
 
 
         renderSudoku();
-
     }
 
 
@@ -1882,14 +1973,8 @@
 
 
         renderSudoku();
-
     }
 
-
-
-    /* =====================================
-       RESET
-    ===================================== */
 
 
     function resetSudoku() {
@@ -1912,14 +1997,8 @@
 
 
         renderSudoku();
-
     }
 
-
-
-    /* =====================================
-       CHECK
-    ===================================== */
 
 
     function checkSudoku() {
@@ -1934,6 +2013,7 @@
             row < 9;
             row++
         ) {
+
 
             for (
                 let column = 0;
@@ -2000,7 +2080,6 @@
     /* =====================================
        SERVICE WORKER
     ===================================== */
-
 
     if (
         "serviceWorker"
