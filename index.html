@@ -2,14 +2,20 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport"
-          content="width=device-width, initial-scale=1, viewport-fit=cover">
+          content="width=device-width,
+                   initial-scale=1,
+                   viewport-fit=cover">
 
-    <meta name="theme-color" content="#f5f7fb">
+    <meta name="theme-color" content="#FAF8FA">
 
-    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable"
+          content="yes">
+
     <meta name="apple-mobile-web-app-status-bar-style"
           content="default">
+
     <meta name="apple-mobile-web-app-title"
           content="VoiceMe">
 
@@ -19,10 +25,45 @@
     <link rel="apple-touch-icon" href="./icon.png">
 
     <style>
+
+        :root {
+            --wine: #7A1734;
+            --wine-dark: #541025;
+
+            --purple: #4B2A67;
+            --purple-soft: #F1EBF5;
+
+            --blue: #3267D6;
+            --blue-soft: #EDF3FF;
+
+            --green: #287A54;
+            --green-soft: #EAF6F0;
+
+            --red: #B33A49;
+            --red-soft: #FCEDEF;
+
+            --orange: #B65D22;
+            --orange-soft: #FFF2E8;
+
+            --background: #FAF8FA;
+            --card: #FFFFFF;
+
+            --text: #24212A;
+            --muted: #716C77;
+
+            --border: #EAE5EB;
+
+            --shadow:
+                0 3px 12px
+                rgba(60, 30, 50, 0.06);
+        }
+
+
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
         }
+
 
         html,
         body {
@@ -30,62 +71,147 @@
             width: 100%;
             height: 100%;
             overflow: hidden;
+
+            background: var(--background);
+
+            color: var(--text);
+
             font-family:
                 -apple-system,
                 BlinkMacSystemFont,
                 "Segoe UI",
                 sans-serif;
-
-            background: #f5f7fb;
-            color: #172033;
         }
+
 
         button {
             font: inherit;
             touch-action: manipulation;
         }
 
-        /* -------------------------
-           MAIN APP
-        ------------------------- */
+
+        /* =====================================
+           MAIN SCREEN
+        ===================================== */
 
         #mainScreen {
             height: 100dvh;
+
             display: flex;
             flex-direction: column;
+
             padding:
-                max(8px, env(safe-area-inset-top))
-                10px
-                max(8px, env(safe-area-inset-bottom))
-                10px;
+                max(10px, env(safe-area-inset-top))
+                14px
+                max(12px, env(safe-area-inset-bottom))
+                14px;
         }
 
-        .title {
-            text-align: center;
-            font-size: clamp(20px, 3vw, 30px);
-            font-weight: 800;
-            margin: 2px 0 8px;
+
+        .header {
             flex: 0 0 auto;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 12px;
+
+            padding:
+                2px
+                4px;
         }
+
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        .brandTitle {
+            font-size: 28px;
+            line-height: 1;
+            font-weight: 800;
+
+            letter-spacing: -0.7px;
+
+            color: var(--wine);
+        }
+
+
+        .brandSubtitle {
+            margin-top: 4px;
+
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+
+        .brandMark {
+            width: 40px;
+            height: 40px;
+
+            border-radius: 13px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    var(--wine),
+                    var(--purple)
+                );
+
+            box-shadow:
+                0 5px 15px
+                rgba(90, 20, 60, 0.18);
+        }
+
+
+        .brandMark svg {
+            width: 22px;
+            height: 22px;
+
+            stroke: white;
+        }
+
 
         #buttonGrid {
             flex: 1;
             min-height: 0;
 
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            grid-template-rows: repeat(5, minmax(0, 1fr));
 
-            gap: 8px;
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            grid-template-rows:
+                repeat(5, minmax(0, 1fr));
+
+            gap: 10px;
         }
 
+
         .voiceButton,
-        .sudokuButton {
-            border: none;
-            border-radius: 16px;
+        .activityButton {
+            border: 1px solid var(--border);
+            outline: none;
+
+            border-radius: 19px;
+
+            background: var(--card);
+
+            box-shadow: var(--shadow);
+
+            color: var(--text);
+
             min-width: 0;
             min-height: 0;
-            padding: 5px;
+
+            padding: 7px 6px;
 
             display: flex;
             flex-direction: column;
@@ -93,143 +219,352 @@
             align-items: center;
 
             text-align: center;
+
             cursor: pointer;
 
-            background: #dcecff;
-            color: #172033;
+            transition:
+                transform 0.1s ease,
+                box-shadow 0.1s ease;
         }
+
 
         .voiceButton:active,
-        .sudokuButton:active {
-            transform: scale(0.97);
+        .activityButton:active {
+            transform: scale(0.96);
+
+            box-shadow:
+                0 1px 5px
+                rgba(60, 30, 50, 0.08);
         }
 
-        .sudokuButton {
-            background: #ffe6be;
+
+        .iconBox {
+            width: clamp(34px, 5.2vh, 52px);
+            height: clamp(34px, 5.2vh, 52px);
+
+            border-radius: 14px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin-bottom: 5px;
+
+            background: var(--purple-soft);
+            color: var(--purple);
         }
 
-        .icon {
-            font-size: clamp(24px, 5vh, 46px);
-            line-height: 1;
-            margin-bottom: 4px;
+
+        .iconBox svg {
+            width: 60%;
+            height: 60%;
+
+            fill: none;
+
+            stroke: currentColor;
+
+            stroke-width: 2;
+
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
+
 
         .english {
-            font-weight: 800;
-            font-size: clamp(14px, 2.2vh, 22px);
+            font-weight: 750;
+
+            font-size:
+                clamp(13px, 2.1vh, 19px);
+
             line-height: 1.05;
+
+            letter-spacing: -0.15px;
         }
+
 
         .tamil {
-            font-weight: 700;
-            font-size: clamp(12px, 1.9vh, 19px);
-            line-height: 1.1;
             margin-top: 3px;
+
+            font-weight: 600;
+
+            font-size:
+                clamp(11px, 1.65vh, 15px);
+
+            line-height: 1.08;
+
+            color: var(--muted);
+
+            max-width: 100%;
+
+            overflow-wrap: anywhere;
         }
 
-        /* -------------------------
+
+        /* Different categories */
+
+        .care .iconBox {
+            background: var(--blue-soft);
+            color: var(--blue);
+        }
+
+
+        .comfort .iconBox {
+            background: var(--purple-soft);
+            color: var(--purple);
+        }
+
+
+        .positive .iconBox {
+            background: var(--green-soft);
+            color: var(--green);
+        }
+
+
+        .negative .iconBox {
+            background: var(--red-soft);
+            color: var(--red);
+        }
+
+
+        .family .iconBox {
+            background: #F8EDF2;
+            color: var(--wine);
+        }
+
+
+        .activityButton {
+            background:
+                linear-gradient(
+                    145deg,
+                    #FFF7F2,
+                    #F7EFF8
+                );
+
+            border-color: #EDDFE7;
+        }
+
+
+        .activityButton .iconBox {
+            background:
+                linear-gradient(
+                    145deg,
+                    var(--wine),
+                    var(--purple)
+                );
+
+            color: white;
+        }
+
+
+        /* =====================================
            LANDSCAPE
-        ------------------------- */
+        ===================================== */
 
         @media (orientation: landscape) {
 
             #mainScreen {
-                padding-top:
-                    max(5px, env(safe-area-inset-top));
+                padding:
+                    max(6px, env(safe-area-inset-top))
+                    12px
+                    max(7px, env(safe-area-inset-bottom))
+                    12px;
             }
 
-            .title {
-                font-size: 20px;
-                margin: 0 0 5px;
+
+            .header {
+                margin-bottom: 7px;
             }
+
+
+            .brandTitle {
+                font-size: 21px;
+            }
+
+
+            .brandSubtitle {
+                display: none;
+            }
+
+
+            .brandMark {
+                width: 32px;
+                height: 32px;
+
+                border-radius: 10px;
+            }
+
+
+            .brandMark svg {
+                width: 18px;
+                height: 18px;
+            }
+
 
             #buttonGrid {
-                grid-template-columns: repeat(4, 1fr);
-                grid-template-rows: repeat(4, minmax(0, 1fr));
-                gap: 7px;
+                grid-template-columns:
+                    repeat(4, 1fr);
+
+                grid-template-rows:
+                    repeat(4, minmax(0, 1fr));
+
+                gap: 8px;
             }
+
 
             .voiceButton,
-            .sudokuButton {
-                border-radius: 13px;
+            .activityButton {
+                border-radius: 15px;
+
+                padding: 4px;
             }
 
-            .icon {
-                font-size: clamp(22px, 6vh, 39px);
-                margin-bottom: 2px;
+
+            .iconBox {
+                width: clamp(30px, 6vh, 43px);
+                height: clamp(30px, 6vh, 43px);
+
+                border-radius: 12px;
+
+                margin-bottom: 3px;
             }
+
 
             .english {
-                font-size: clamp(13px, 2.8vh, 19px);
+                font-size:
+                    clamp(12px, 2.6vh, 17px);
             }
 
+
             .tamil {
-                font-size: clamp(11px, 2.4vh, 16px);
+                font-size:
+                    clamp(10px, 2.1vh, 14px);
+
                 margin-top: 2px;
             }
         }
 
-        /* -------------------------
-           SUDOKU SCREEN
-        ------------------------- */
+
+        /* =====================================
+           SUDOKU
+        ===================================== */
 
         #sudokuScreen {
             display: none;
+
             height: 100dvh;
+
             overflow: auto;
 
+            background: var(--background);
+
             padding:
-                max(8px, env(safe-area-inset-top))
-                12px
-                max(8px, env(safe-area-inset-bottom));
+                max(10px, env(safe-area-inset-top))
+                14px
+                max(10px, env(safe-area-inset-bottom));
         }
 
-        .sudokuTop {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 8px;
-        }
-
-        .backButton {
-            border: none;
-            border-radius: 12px;
-            background: #dcecff;
-            padding: 10px 16px;
-            font-weight: 800;
-            font-size: 17px;
-        }
-
-        .sudokuTitle {
-            font-size: 25px;
-            font-weight: 800;
-        }
 
         #sudokuArea {
-            max-width: 700px;
+            max-width: 760px;
             margin: auto;
         }
 
-        #sudokuGrid {
-            display: grid;
-            grid-template-columns: repeat(9, 1fr);
 
-            width: min(92vw, 560px);
-            aspect-ratio: 1;
+        .sudokuHeader {
+            display: flex;
+            align-items: center;
 
-            margin: 6px auto 12px;
+            gap: 12px;
 
-            border: 3px solid #172033;
-            background: white;
+            margin-bottom: 12px;
         }
 
-        .cell {
-            border: 0.5px solid #aab2bf;
-            background: white;
-            color: #1976d2;
 
-            font-size: clamp(18px, 4vw, 30px);
-            font-weight: 600;
+        .backButton {
+            border: 1px solid var(--border);
+
+            background: white;
+
+            border-radius: 13px;
+
+            padding: 10px 14px;
+
+            color: var(--wine);
+
+            font-size: 16px;
+            font-weight: 750;
+
+            box-shadow: var(--shadow);
+        }
+
+
+        .sudokuHeading {
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        .sudokuTitle {
+            font-size: 24px;
+            font-weight: 800;
+
+            color: var(--wine);
+        }
+
+
+        .sudokuSubtitle {
+            font-size: 12px;
+
+            color: var(--muted);
+        }
+
+
+        .sudokuLayout {
+            display: block;
+        }
+
+
+        #sudokuGrid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(9, 1fr);
+
+            width: min(92vw, 560px);
+
+            aspect-ratio: 1;
+
+            margin:
+                4px auto
+                14px;
+
+            border:
+                2px solid
+                #453A47;
+
+            border-radius: 10px;
+
+            overflow: hidden;
+
+            background: white;
+
+            box-shadow: var(--shadow);
+        }
+
+
+        .cell {
+            border:
+                0.5px solid
+                #D9D3DC;
+
+            background: white;
+
+            color: var(--blue);
+
+            font-size:
+                clamp(18px, 4vw, 30px);
+
+            font-weight: 650;
 
             display: flex;
             align-items: center;
@@ -238,75 +573,127 @@
             padding: 0;
         }
 
+
         .cell.original {
-            color: #172033;
+            color: var(--text);
             font-weight: 800;
         }
 
+
         .cell.selected {
-            background: #fff0a8;
+            background: #F4E9EE;
         }
+
 
         .cell.rightBorder {
-            border-right: 3px solid #172033;
+            border-right:
+                2px solid
+                #453A47;
         }
 
+
         .cell.bottomBorder {
-            border-bottom: 3px solid #172033;
+            border-bottom:
+                2px solid
+                #453A47;
         }
+
 
         #numbers {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 7px;
+
+            grid-template-columns:
+                repeat(5, 1fr);
+
+            gap: 8px;
+
             max-width: 560px;
+
             margin: auto;
         }
 
+
         .numberButton {
-            border: none;
-            border-radius: 11px;
-            background: #dcecff;
-            padding: 12px 5px;
-            font-size: 24px;
+            border:
+                1px solid
+                var(--border);
+
+            border-radius: 13px;
+
+            background: white;
+
+            color: var(--wine);
+
+            padding:
+                13px
+                5px;
+
+            font-size: 23px;
             font-weight: 800;
+
+            box-shadow: var(--shadow);
         }
 
+
         .deleteButton {
-            background: #ffe2b8;
+            background: var(--orange-soft);
+            color: var(--orange);
         }
+
 
         #message {
             text-align: center;
-            min-height: 28px;
-            margin: 10px 0 5px;
-            font-size: 18px;
+
+            min-height: 29px;
+
+            margin:
+                11px
+                0
+                6px;
+
+            font-size: 17px;
             font-weight: 700;
+
+            color: var(--purple);
         }
+
 
         .sudokuActions {
             display: flex;
+
             gap: 10px;
+
             max-width: 560px;
+
             margin: auto;
         }
 
+
         .actionButton {
             flex: 1;
+
             border: none;
-            border-radius: 12px;
-            padding: 12px;
-            font-weight: 800;
-            font-size: 17px;
+
+            border-radius: 13px;
+
+            padding: 13px;
+
+            font-size: 16px;
+            font-weight: 750;
         }
+
 
         .resetButton {
-            background: #e4e6ea;
+            background: #EEECEF;
+            color: #514B55;
         }
 
+
         .checkButton {
-            background: #d9f2dd;
+            background: var(--wine);
+            color: white;
         }
+
 
         @media (orientation: landscape) {
 
@@ -314,179 +701,682 @@
                 max-width: 100%;
             }
 
+
             .sudokuLayout {
                 display: grid;
-                grid-template-columns:
-                    minmax(300px, 55vh)
-                    minmax(300px, 1fr);
 
-                gap: 18px;
+                grid-template-columns:
+                    minmax(300px, 62vh)
+                    minmax(280px, 1fr);
+
+                gap: 20px;
+
                 align-items: center;
-                justify-content: center;
             }
+
 
             #sudokuGrid {
                 width: min(68vh, 500px);
+
                 margin: auto;
             }
 
-            #numbers {
-                grid-template-columns: repeat(5, 1fr);
-            }
 
             .cell {
-                font-size: clamp(16px, 3.5vh, 27px);
+                font-size:
+                    clamp(16px, 3.5vh, 26px);
             }
         }
 
     </style>
+
 </head>
+
 
 <body>
 
+
 <!-- =====================================
-     VOICEME HOME SCREEN
+     HOME SCREEN
 ===================================== -->
 
 <div id="mainScreen">
 
-    <div class="title">VoiceMe</div>
+    <div class="header">
+
+        <div class="brand">
+
+            <div class="brandTitle">
+                VoiceMe
+            </div>
+
+            <div class="brandSubtitle">
+                Tap what you need
+            </div>
+
+        </div>
+
+
+        <div class="brandMark">
+
+            <svg viewBox="0 0 24 24">
+
+                <path
+                    d="M8 9a4 4 0 0 1 8 0v3a4 4 0 0 1-8 0Z">
+                </path>
+
+                <path
+                    d="M5 11v1a7 7 0 0 0 14 0v-1">
+                </path>
+
+                <path
+                    d="M12 19v3">
+                </path>
+
+            </svg>
+
+        </div>
+
+    </div>
+
+
 
     <div id="buttonGrid">
 
-        <button class="voiceButton"
-                onclick="speakTamil('எனக்கு தாகமாக இருக்கிறது')">
-            <div class="icon">🥤</div>
-            <div class="english">Thirsty</div>
-            <div class="tamil">தாகமாக இருக்கிறது</div>
+
+        <!-- THIRSTY -->
+
+        <button class="voiceButton care"
+                onclick="speakTamil(
+                'எனக்கு தாகமாக இருக்கிறது'
+                )">
+
+            <div class="iconBox">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path
+                        d="M12 3
+                           C12 3 6.5 9.3 6.5 13.5
+                           A5.5 5.5 0 0 0 17.5 13.5
+                           C17.5 9.3 12 3 12 3Z">
+                    </path>
+
+                </svg>
+
+            </div>
+
+            <div class="english">
+                Thirsty
+            </div>
+
+            <div class="tamil">
+                தாகமாக இருக்கிறது
+            </div>
+
         </button>
 
 
-        <button class="voiceButton"
-                onclick="speakTamil('எனக்கு வலி இருக்கிறது')">
-            <div class="icon">➕</div>
-            <div class="english">Pain</div>
-            <div class="tamil">வலி இருக்கிறது</div>
+
+        <!-- PAIN -->
+
+        <button class="voiceButton care"
+                onclick="speakTamil(
+                'எனக்கு வலி இருக்கிறது'
+                )">
+
+            <div class="iconBox">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path d="M12 5v14"></path>
+                    <path d="M5 12h14"></path>
+
+                </svg>
+
+            </div>
+
+            <div class="english">
+                Pain
+            </div>
+
+            <div class="tamil">
+                வலி இருக்கிறது
+            </div>
+
         </button>
 
 
-        <button class="voiceButton"
-                onclick="speakTamil('எனக்கு கழிப்பறைக்கு போக வேண்டும்')">
-            <div class="icon">🚻</div>
-            <div class="english">Toilet</div>
-            <div class="tamil">கழிப்பறை</div>
+
+        <!-- TOILET -->
+
+        <button class="voiceButton care"
+                onclick="speakTamil(
+                'எனக்கு கழிப்பறைக்கு போக வேண்டும்'
+                )">
+
+            <div class="iconBox">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path d="M7 3v8"></path>
+                    <path d="M7 11h10"></path>
+                    <path d="M17 7v4"></path>
+
+                    <path
+                        d="M5 11h14
+                           c0 5-2.4 8-7 8
+                           s-7-3-7-8Z">
+                    </path>
+
+                    <path d="M10 19v2"></path>
+                    <path d="M14 19v2"></path>
+
+                </svg>
+
+            </div>
+
+            <div class="english">
+                Toilet
+            </div>
+
+            <div class="tamil">
+                கழிப்பறை
+            </div>
+
         </button>
 
 
-        <button class="voiceButton"
-                onclick="speakTamil('எனக்கு பசிக்கிறது')">
-            <div class="icon">🍽️</div>
-            <div class="english">Hungry</div>
-            <div class="tamil">பசிக்கிறது</div>
+
+        <!-- HUNGRY -->
+
+        <button class="voiceButton care"
+                onclick="speakTamil(
+                'எனக்கு பசிக்கிறது'
+                )">
+
+            <div class="iconBox">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path d="M7 3v7"></path>
+                    <path d="M4 3v5"></path>
+                    <path d="M10 3v5"></path>
+
+                    <path d="M4 8h6"></path>
+                    <path d="M7 8v13"></path>
+
+                    <path
+                        d="M16 3
+                           c2 3 2 7 0 9">
+                    </path>
+
+                    <path d="M16 12v9"></path>
+
+                </svg>
+
+            </div>
+
+            <div class="english">
+                Hungry
+            </div>
+
+            <div class="tamil">
+                பசிக்கிறது
+            </div>
+
         </button>
 
 
-        <button class="voiceButton"
-                onclick="speakTamil('எனக்கு சூடாக இருக்கிறது')">
-            <div class="icon">🔥</div>
-            <div class="english">Hot</div>
-            <div class="tamil">சூடாக இருக்கிறது</div>
+
+        <!-- HOT -->
+
+        <button class="voiceButton comfort"
+                onclick="speakTamil(
+                'எனக்கு சூடாக இருக்கிறது'
+                )">
+
+            <div class="iconBox">
+
+                <svg viewBox="0 0 24 24">
+
+                    <circle
+                        cx="12"
+                        cy="12"
+                        r="4">
+                    </circle>
+
+                    <path d="M12 2v2"></path>
+                    <path d="M12 20v2"></path>
+
+                    <path d="M4.9 4.9l1.4 1.4"></path>
+                    <path d="M17.7 17.7l1.4 1.4"></path>
+
+                    <path d="M2 12h2"></path>
+                    <path d="M20 12h2"></path>
+
+                    <path d="M4.9 19.1l1.4-1.4"></path>
+                    <path d="M17.7 6.3l1.4-1.4"></path>
+
+                </svg>
+
+            </div>
+
+            <div class="english">
+                Hot
+            </div>
+
+            <div class="tamil">
+                சூடாக இருக்கிறது
+            </div>
+
         </button>
 
 
-        <button class="voiceButton"
-                onclick="speakTamil('எனக்கு குளிராக இருக்கிறது')">
-            <div class="icon">❄️</div>
-            <div class="english">Cold</div>
-            <div class="tamil">குளிராக இருக்கிறது</div>
+
+        <!-- COLD -->
+
+        <button class="voiceButton comfort"
+                onclick="speakTamil(
+                'எனக்கு குளிராக இருக்கிறது'
+                )">
+
+            <div class="iconBox">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path d="M12 2v20"></path>
+                    <path d="M4 7l16 10"></path>
+                    <path d="M4 17L20 7"></path>
+
+                    <path d="M9 4l3 3 3-3"></path>
+
+                </svg>
+
+            </div>
+
+            <div class="english">
+                Cold
+            </div>
+
+            <div class="tamil">
+                குளிராக இருக்கிறது
+            </div>
+
         </button>
 
 
-        <button class="voiceButton"
-                onclick="speakTamil('எனக்கு சோர்வாக இருக்கிறது')">
-            <div class="icon">🛏️</div>
-            <div class="english">Tired</div>
-            <div class="tamil">சோர்வாக இருக்கிறது</div>
+
+        <!-- TIRED -->
+
+        <button class="voiceButton comfort"
+                onclick="speakTamil(
+                'எனக்கு சோர்வாக இருக்கிறது'
+                )">
+
+            <div class="iconBox">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path
+                        d="M3 18v-8">
+                    </path>
+
+                    <path
+                        d="M3 15h18">
+                    </path>
+
+                    <path
+                        d="M7 10h4
+                           a3 3 0 0 1 3 3v2">
+                    </path>
+
+                    <path d="M5 18v2"></path>
+                    <path d="M19 18v2"></path>
+
+                </svg>
+
+            </div>
+
+            <div class="english">
+                Tired
+            </div>
+
+            <div class="tamil">
+                சோர்வாக இருக்கிறது
+            </div>
+
         </button>
 
 
-        <button class="voiceButton"
-                onclick="speakTamil('என்னை உட்கார வையுங்கள்')">
-            <div class="icon">⬆️</div>
-            <div class="english">Sit Up</div>
-            <div class="tamil">உட்கார வேண்டும்</div>
+
+        <!-- SIT UP -->
+
+        <button class="voiceButton comfort"
+                onclick="speakTamil(
+                'என்னை உட்கார வையுங்கள்'
+                )">
+
+            <div class="iconBox">
+
+                <svg viewBox="0 0 24 24">
+
+                    <circle
+                        cx="9"
+                        cy="6"
+                        r="2">
+                    </circle>
+
+                    <path d="M9 8v6"></path>
+
+                    <path d="M9 11l4 3"></path>
+
+                    <path d="M13 14h5"></path>
+
+                    <path d="M5 20h14"></path>
+
+                    <path d="M9 14l-3 6"></path>
+
+                </svg>
+
+            </div>
+
+            <div class="english">
+                Sit Up
+            </div>
+
+            <div class="tamil">
+                உட்கார வேண்டும்
+            </div>
+
         </button>
 
 
-        <button class="voiceButton"
-                onclick="speakTamil('தயவு செய்து என்னை திருப்புங்கள்')">
-            <div class="icon">🔄</div>
-            <div class="english">Turn Me</div>
-            <div class="tamil">என்னை திருப்புங்கள்</div>
+
+        <!-- TURN ME -->
+
+        <button class="voiceButton comfort"
+                onclick="speakTamil(
+                'தயவு செய்து என்னை திருப்புங்கள்'
+                )">
+
+            <div class="iconBox">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path
+                        d="M20 7h-6
+                           a7 7 0 1 0 6 10">
+                    </path>
+
+                    <path d="M17 4l3 3-3 3"></path>
+
+                </svg>
+
+            </div>
+
+            <div class="english">
+                Turn Me
+            </div>
+
+            <div class="tamil">
+                என்னை திருப்புங்கள்
+            </div>
+
         </button>
 
 
-        <button class="voiceButton"
+
+        <!-- YES -->
+
+        <button class="voiceButton positive"
                 onclick="speakTamil('ஆம்')">
-            <div class="icon">✅</div>
-            <div class="english">Yes</div>
-            <div class="tamil">ஆம்</div>
+
+            <div class="iconBox">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path
+                        d="M5 12l4 4 10-10">
+                    </path>
+
+                </svg>
+
+            </div>
+
+            <div class="english">
+                Yes
+            </div>
+
+            <div class="tamil">
+                ஆம்
+            </div>
+
         </button>
 
 
-        <button class="voiceButton"
+
+        <!-- NO -->
+
+        <button class="voiceButton negative"
                 onclick="speakTamil('இல்லை')">
-            <div class="icon">❌</div>
-            <div class="english">No</div>
-            <div class="tamil">இல்லை</div>
+
+            <div class="iconBox">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path d="M6 6l12 12"></path>
+                    <path d="M18 6L6 18"></path>
+
+                </svg>
+
+            </div>
+
+            <div class="english">
+                No
+            </div>
+
+            <div class="tamil">
+                இல்லை
+            </div>
+
         </button>
 
 
-        <button class="voiceButton"
-                onclick="speakTamil('எனக்கு அப்பாவை பார்க்க வேண்டும்')">
-            <div class="icon">👨</div>
-            <div class="english">Appa</div>
-            <div class="tamil">அப்பா வேண்டும்</div>
+
+        <!-- APPA -->
+
+        <button class="voiceButton family"
+                onclick="speakTamil(
+                'எனக்கு அப்பாவை பார்க்க வேண்டும்'
+                )">
+
+            <div class="iconBox">
+
+                <svg viewBox="0 0 24 24">
+
+                    <circle
+                        cx="12"
+                        cy="8"
+                        r="3">
+                    </circle>
+
+                    <path
+                        d="M5 21
+                           c0-4 3-7 7-7
+                           s7 3 7 7">
+                    </path>
+
+                </svg>
+
+            </div>
+
+            <div class="english">
+                Appa
+            </div>
+
+            <div class="tamil">
+                அப்பாவை பார்க்க வேண்டும்
+            </div>
+
         </button>
 
 
-        <button class="voiceButton"
-                onclick="speakTamil('எனக்கு உதவி வேண்டும்')">
-            <div class="icon">🔔</div>
-            <div class="english">Help</div>
-            <div class="tamil">உதவி வேண்டும்</div>
+
+        <!-- SOUNDAR -->
+
+        <button class="voiceButton family"
+                onclick="speakTamil(
+                'எனக்கு சௌந்தரை பார்க்க வேண்டும்'
+                )">
+
+            <div class="iconBox">
+
+                <svg viewBox="0 0 24 24">
+
+                    <circle
+                        cx="12"
+                        cy="8"
+                        r="3">
+                    </circle>
+
+                    <path
+                        d="M5 21
+                           c0-4 3-7 7-7
+                           s7 3 7 7">
+                    </path>
+
+                    <path d="M18 5v4"></path>
+                    <path d="M16 7h4"></path>
+
+                </svg>
+
+            </div>
+
+            <div class="english">
+                Soundar
+            </div>
+
+            <div class="tamil">
+                சௌந்தரை பார்க்க வேண்டும்
+            </div>
+
         </button>
 
 
-        <button class="sudokuButton"
+
+        <!-- HELP -->
+
+        <button class="voiceButton care"
+                onclick="speakTamil(
+                'எனக்கு உதவி வேண்டும்'
+                )">
+
+            <div class="iconBox">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path
+                        d="M18 8
+                           a6 6 0 0 0-12 0
+                           c0 7-3 7-3 9
+                           h18
+                           c0-2-3-2-3-9">
+                    </path>
+
+                    <path
+                        d="M10 20h4">
+                    </path>
+
+                </svg>
+
+            </div>
+
+            <div class="english">
+                Help
+            </div>
+
+            <div class="tamil">
+                உதவி வேண்டும்
+            </div>
+
+        </button>
+
+
+
+        <!-- SUDOKU -->
+
+        <button class="activityButton"
                 onclick="openSudoku()">
-            <div class="icon">🔢</div>
-            <div class="english">Sudoku</div>
-            <div class="tamil">சுடோகு</div>
+
+            <div class="iconBox">
+
+                <svg viewBox="0 0 24 24">
+
+                    <rect
+                        x="3"
+                        y="3"
+                        width="18"
+                        height="18"
+                        rx="2">
+                    </rect>
+
+                    <path d="M9 3v18"></path>
+                    <path d="M15 3v18"></path>
+
+                    <path d="M3 9h18"></path>
+                    <path d="M3 15h18"></path>
+
+                </svg>
+
+            </div>
+
+            <div class="english">
+                Sudoku
+            </div>
+
+            <div class="tamil">
+                சுடோகு
+            </div>
+
         </button>
+
 
     </div>
 
 </div>
 
 
+
 <!-- =====================================
-     SUDOKU
+     SUDOKU SCREEN
 ===================================== -->
 
 <div id="sudokuScreen">
 
     <div id="sudokuArea">
 
-        <div class="sudokuTop">
+        <div class="sudokuHeader">
 
-            <button class="backButton"
-                    onclick="closeSudoku()">
-                ‹ VoiceMe
+            <button
+                class="backButton"
+                onclick="closeSudoku()">
+
+                ‹ Back
+
             </button>
 
-            <div class="sudokuTitle">
-                Sudoku
+
+            <div class="sudokuHeading">
+
+                <div class="sudokuTitle">
+                    Sudoku
+                </div>
+
+                <div class="sudokuSubtitle">
+                    Tap a square, then choose a number
+                </div>
+
             </div>
 
         </div>
@@ -494,42 +1384,72 @@
 
         <div class="sudokuLayout">
 
+
             <div id="sudokuGrid"></div>
 
 
             <div>
 
+
                 <div id="numbers">
 
-                    <button class="numberButton"
-                            onclick="enterNumber(1)">1</button>
+                    <button
+                        class="numberButton"
+                        onclick="enterNumber(1)">
+                        1
+                    </button>
 
-                    <button class="numberButton"
-                            onclick="enterNumber(2)">2</button>
+                    <button
+                        class="numberButton"
+                        onclick="enterNumber(2)">
+                        2
+                    </button>
 
-                    <button class="numberButton"
-                            onclick="enterNumber(3)">3</button>
+                    <button
+                        class="numberButton"
+                        onclick="enterNumber(3)">
+                        3
+                    </button>
 
-                    <button class="numberButton"
-                            onclick="enterNumber(4)">4</button>
+                    <button
+                        class="numberButton"
+                        onclick="enterNumber(4)">
+                        4
+                    </button>
 
-                    <button class="numberButton"
-                            onclick="enterNumber(5)">5</button>
+                    <button
+                        class="numberButton"
+                        onclick="enterNumber(5)">
+                        5
+                    </button>
 
-                    <button class="numberButton"
-                            onclick="enterNumber(6)">6</button>
+                    <button
+                        class="numberButton"
+                        onclick="enterNumber(6)">
+                        6
+                    </button>
 
-                    <button class="numberButton"
-                            onclick="enterNumber(7)">7</button>
+                    <button
+                        class="numberButton"
+                        onclick="enterNumber(7)">
+                        7
+                    </button>
 
-                    <button class="numberButton"
-                            onclick="enterNumber(8)">8</button>
+                    <button
+                        class="numberButton"
+                        onclick="enterNumber(8)">
+                        8
+                    </button>
 
-                    <button class="numberButton"
-                            onclick="enterNumber(9)">9</button>
+                    <button
+                        class="numberButton"
+                        onclick="enterNumber(9)">
+                        9
+                    </button>
 
-                    <button class="numberButton deleteButton"
-                            onclick="clearCell()">
+                    <button
+                        class="numberButton deleteButton"
+                        onclick="clearCell()">
                         ⌫
                     </button>
 
@@ -541,14 +1461,21 @@
 
                 <div class="sudokuActions">
 
-                    <button class="actionButton resetButton"
-                            onclick="resetSudoku()">
+                    <button
+                        class="actionButton resetButton"
+                        onclick="resetSudoku()">
+
                         Reset
+
                     </button>
 
-                    <button class="actionButton checkButton"
-                            onclick="checkSudoku()">
+
+                    <button
+                        class="actionButton checkButton"
+                        onclick="checkSudoku()">
+
                         Check
+
                     </button>
 
                 </div>
@@ -562,164 +1489,245 @@
 </div>
 
 
+
 <script>
+
 
     /* =====================================
        TAMIL SPEECH
     ===================================== */
 
+
     function speakTamil(text) {
 
         if (!("speechSynthesis" in window)) {
-            alert("Speech is not supported on this device.");
+
+            alert(
+                "Speech is not supported on this device."
+            );
+
             return;
         }
 
+
         window.speechSynthesis.cancel();
 
-        const speech =
+
+        const utterance =
             new SpeechSynthesisUtterance(text);
+
 
         const voices =
             window.speechSynthesis.getVoices();
 
+
         const tamilVoice =
             voices.find(
                 voice =>
-                    voice.lang.toLowerCase() === "ta-in"
+                    voice.lang.toLowerCase() ===
+                    "ta-in"
             )
             ||
             voices.find(
                 voice =>
-                    voice.lang.toLowerCase().startsWith("ta")
+                    voice.lang
+                        .toLowerCase()
+                        .startsWith("ta")
             );
 
+
         if (tamilVoice) {
-            speech.voice = tamilVoice;
+            utterance.voice = tamilVoice;
         }
 
-        speech.lang = "ta-IN";
-        speech.rate = 0.85;
-        speech.volume = 1;
 
-        window.speechSynthesis.speak(speech);
+        utterance.lang = "ta-IN";
+
+        utterance.rate = 0.84;
+
+        utterance.volume = 1;
+
+
+        window.speechSynthesis.speak(
+            utterance
+        );
+
     }
 
-
-    /*
-       iOS may load voices after the page.
-       Calling getVoices again helps make them available.
-    */
 
     if ("speechSynthesis" in window) {
 
-        window.speechSynthesis.onvoiceschanged = () => {
-            window.speechSynthesis.getVoices();
-        };
+        window.speechSynthesis.onvoiceschanged =
+            () => {
+
+                window.speechSynthesis
+                    .getVoices();
+
+            };
 
     }
+
 
 
     /* =====================================
-       SCREEN NAVIGATION
+       NAVIGATION
     ===================================== */
+
 
     function openSudoku() {
 
-        document.getElementById("mainScreen")
+        document
+            .getElementById("mainScreen")
             .style.display = "none";
 
-        document.getElementById("sudokuScreen")
+
+        document
+            .getElementById("sudokuScreen")
             .style.display = "block";
 
+
         renderSudoku();
+
     }
+
 
 
     function closeSudoku() {
 
-        document.getElementById("sudokuScreen")
+        document
+            .getElementById("sudokuScreen")
             .style.display = "none";
 
-        document.getElementById("mainScreen")
+
+        document
+            .getElementById("mainScreen")
             .style.display = "flex";
 
-        window.speechSynthesis.cancel();
+
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+        }
+
     }
+
 
 
     /* =====================================
        SUDOKU DATA
     ===================================== */
 
+
     const originalPuzzle = [
 
         [5,3,0, 0,7,0, 0,0,0],
+
         [6,0,0, 1,9,5, 0,0,0],
+
         [0,9,8, 0,0,0, 0,6,0],
 
+
         [8,0,0, 0,6,0, 0,0,3],
+
         [4,0,0, 8,0,3, 0,0,1],
+
         [7,0,0, 0,2,0, 0,0,6],
 
+
         [0,6,0, 0,0,0, 2,8,0],
+
         [0,0,0, 4,1,9, 0,0,5],
+
         [0,0,0, 0,8,0, 0,7,9]
 
     ];
 
 
+
     const solution = [
 
         [5,3,4, 6,7,8, 9,1,2],
+
         [6,7,2, 1,9,5, 3,4,8],
+
         [1,9,8, 3,4,2, 5,6,7],
 
+
         [8,5,9, 7,6,1, 4,2,3],
+
         [4,2,6, 8,5,3, 7,9,1],
+
         [7,1,3, 9,2,4, 8,5,6],
 
+
         [9,6,1, 5,3,7, 2,8,4],
+
         [2,8,7, 4,1,9, 6,3,5],
+
         [3,4,5, 2,8,6, 1,7,9]
 
     ];
 
 
+
     let board =
-        originalPuzzle.map(row => [...row]);
+        originalPuzzle.map(
+            row => [...row]
+        );
+
 
     let selectedRow = null;
+
     let selectedColumn = null;
 
 
+
     /* =====================================
-       CREATE SUDOKU GRID
+       RENDER SUDOKU
     ===================================== */
+
 
     function renderSudoku() {
 
         const grid =
-            document.getElementById("sudokuGrid");
+            document.getElementById(
+                "sudokuGrid"
+            );
+
 
         grid.innerHTML = "";
 
 
-        for (let row = 0; row < 9; row++) {
+        for (
+            let row = 0;
+            row < 9;
+            row++
+        ) {
 
-            for (let column = 0;
-                 column < 9;
-                 column++) {
+
+            for (
+                let column = 0;
+                column < 9;
+                column++
+            ) {
+
 
                 const cell =
-                    document.createElement("button");
+                    document.createElement(
+                        "button"
+                    );
+
 
                 cell.className = "cell";
 
 
-                if (originalPuzzle[row][column] !== 0) {
+                if (
+                    originalPuzzle[row][column]
+                    !== 0
+                ) {
 
-                    cell.classList.add("original");
+                    cell.classList.add(
+                        "original"
+                    );
 
                 }
 
@@ -729,7 +1737,9 @@
                     selectedColumn === column
                 ) {
 
-                    cell.classList.add("selected");
+                    cell.classList.add(
+                        "selected"
+                    );
 
                 }
 
@@ -739,7 +1749,9 @@
                     column === 5
                 ) {
 
-                    cell.classList.add("rightBorder");
+                    cell.classList.add(
+                        "rightBorder"
+                    );
 
                 }
 
@@ -749,7 +1761,9 @@
                     row === 5
                 ) {
 
-                    cell.classList.add("bottomBorder");
+                    cell.classList.add(
+                        "bottomBorder"
+                    );
 
                 }
 
@@ -757,17 +1771,25 @@
                 const value =
                     board[row][column];
 
+
                 cell.textContent =
-                    value === 0 ? "" : value;
+                    value === 0
+                        ? ""
+                        : value;
 
 
                 cell.addEventListener(
                     "click",
-                    () => selectCell(row, column)
+                    () =>
+                        selectCell(
+                            row,
+                            column
+                        )
                 );
 
 
                 grid.appendChild(cell);
+
             }
 
         }
@@ -775,27 +1797,40 @@
     }
 
 
-    function selectCell(row, column) {
+
+    function selectCell(
+        row,
+        column
+    ) {
 
         if (
-            originalPuzzle[row][column] !== 0
+            originalPuzzle[row][column]
+            !== 0
         ) {
             return;
         }
 
+
         selectedRow = row;
+
         selectedColumn = column;
 
-        document.getElementById("message")
+
+        document
+            .getElementById("message")
             .textContent = "";
 
+
         renderSudoku();
+
     }
 
 
+
     /* =====================================
-       ENTER NUMBERS
+       ENTER NUMBER
     ===================================== */
+
 
     function enterNumber(number) {
 
@@ -804,7 +1839,8 @@
             selectedColumn === null
         ) {
 
-            document.getElementById("message")
+            document
+                .getElementById("message")
                 .textContent =
                 "Tap an empty square first.";
 
@@ -812,14 +1848,21 @@
         }
 
 
-        board[selectedRow][selectedColumn] =
+        board
+            [selectedRow]
+            [selectedColumn] =
             number;
 
-        document.getElementById("message")
+
+        document
+            .getElementById("message")
             .textContent = "";
 
+
         renderSudoku();
+
     }
+
 
 
     function clearCell() {
@@ -831,57 +1874,85 @@
             return;
         }
 
-        board[selectedRow][selectedColumn] = 0;
+
+        board
+            [selectedRow]
+            [selectedColumn] =
+            0;
+
 
         renderSudoku();
+
     }
+
 
 
     /* =====================================
        RESET
     ===================================== */
 
+
     function resetSudoku() {
 
         board =
-            originalPuzzle.map(row => [...row]);
+            originalPuzzle.map(
+                row => [...row]
+            );
+
 
         selectedRow = null;
+
         selectedColumn = null;
 
-        document.getElementById("message")
+
+        document
+            .getElementById("message")
             .textContent =
             "Puzzle reset.";
 
+
         renderSudoku();
+
     }
 
 
+
     /* =====================================
-       CHECK ANSWERS
+       CHECK
     ===================================== */
+
 
     function checkSudoku() {
 
         let hasWrong = false;
+
         let hasBlank = false;
 
 
-        for (let row = 0; row < 9; row++) {
+        for (
+            let row = 0;
+            row < 9;
+            row++
+        ) {
 
-            for (let column = 0;
-                 column < 9;
-                 column++) {
+            for (
+                let column = 0;
+                column < 9;
+                column++
+            ) {
+
 
                 if (
-                    board[row][column] === 0
+                    board[row][column]
+                    === 0
                 ) {
 
                     hasBlank = true;
 
                 }
                 else if (
-                    board[row][column] !==
+                    board[row][column]
+                    !==
                     solution[row][column]
                 ) {
 
@@ -895,13 +1966,18 @@
 
 
         const message =
-            document.getElementById("message");
+            document.getElementById(
+                "message"
+            );
 
 
-        if (!hasWrong && !hasBlank) {
+        if (
+            !hasWrong &&
+            !hasBlank
+        ) {
 
             message.textContent =
-                "Excellent! Puzzle completed! 🎉";
+                "Excellent! Puzzle completed!";
 
         }
         else if (hasWrong) {
@@ -920,24 +1996,36 @@
     }
 
 
+
     /* =====================================
        SERVICE WORKER
     ===================================== */
 
-    if ("serviceWorker" in navigator) {
+
+    if (
+        "serviceWorker"
+        in navigator
+    ) {
 
         window.addEventListener(
             "load",
             () => {
 
-                navigator.serviceWorker
-                    .register("./service-worker.js")
-                    .catch(error => {
-                        console.log(
-                            "Service worker error:",
-                            error
-                        );
-                    });
+                navigator
+                    .serviceWorker
+                    .register(
+                        "./service-worker.js"
+                    )
+                    .catch(
+                        error => {
+
+                            console.log(
+                                "Service worker error:",
+                                error
+                            );
+
+                        }
+                    );
 
             }
         );
@@ -945,6 +2033,7 @@
     }
 
 </script>
+
 
 </body>
 </html>
